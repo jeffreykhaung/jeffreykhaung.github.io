@@ -65,10 +65,11 @@ main{position:relative;z-index:1}
 .hero-kicker{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--amber);margin-bottom:22px}
 .hero h1{font-size:clamp(72px,10.5vw,152px);line-height:.92;font-weight:700;letter-spacing:-.02em;text-transform:uppercase}
 .hero h1 .thin{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
-.hero .role{margin-top:30px;font-size:clamp(21px,2.6vw,28px);font-weight:700;line-height:1.3}
+.hero .jeff-tag{margin-top:18px;font-family:"Newsreader",serif;font-style:italic;font-weight:600;font-size:clamp(27px,3.2vw,36px);line-height:1.15;color:var(--amber)}
+.hero .role{margin-top:20px;font-size:clamp(21px,2.6vw,28px);font-weight:700;line-height:1.3}
 .hero .role span{color:var(--amber)}
 .hero .pitch{margin-top:16px;font-size:17.5px;line-height:1.7;color:var(--muted);max-width:520px}
-.hero .where{margin-top:22px;font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--faint)}
+.hero .where{margin-top:22px;font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:1.85;color:var(--faint)}
 .cta-row{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:14px 24px;border-radius:10px;font-size:16px;font-weight:700;text-decoration:none;transition:background .2s ease,color .2s ease,border-color .2s ease}
 .btn.solid{background:var(--amber);color:#171106}
@@ -286,7 +287,7 @@ section[id]{scroll-margin-top:72px}
 <body>
 <canvas id="net3d" aria-hidden="true"></canvas>
 <header class="bar top">
-  <div class="who">Ye Khaung <span>· <span class="mm">ရဲခေါင်</span> · Jeff</span></div>
+  <div class="who">Ye (Jeff) Khaung <span>· <span class="mm">ရဲခေါင်</span></span></div>
   <nav aria-label="Sections">
     <a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a class="cta-nav" href="#finale">Contact</a>
   </nav>
@@ -299,9 +300,10 @@ section[id]{scroll-margin-top:72px}
       <div class="hero-copy">
         <p class="hero-kicker">Bangkok, Thailand — working worldwide, remotely</p>
         <h1>Ye<span class="thin">Khaung</span></h1>
+        <p class="jeff-tag">&mdash; Jeff</p>
         <p class="role">SME Task Creator <span>&amp;</span> AI Evaluator</p>
         <p class="pitch">Engineering judgement for AI systems: expert evaluation tasks, symbolic ground truth, and research on exactly where a student's maths goes wrong.</p>
-        <p class="where"><span class="mm">ရဲခေါင်</span> · JEFF · M.ENG. COMPUTER ENGINEERING, KMUTT</p>
+        <p class="where"><span class="mm">ရဲခေါင်</span> · M.ENG. COMPUTER ENGINEERING, KMUTT<br>B.SC. (HONS) COMPUTER NETWORKS, LJMU</p>
         <div class="cta-row">
           <a class="btn solid" href="#projects">See the 23 projects</a>
           <a class="btn ghost" href="https://github.com/jeffreykhaung" target="_blank" rel="noopener">GitHub @jeffreykhaung <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
