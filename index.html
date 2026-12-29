@@ -313,73 +313,54 @@ section[id]{scroll-margin-top:72px}
 .doilink{display:inline-flex;align-items:center;gap:10px;margin-top:36px;font-family:"IBM Plex Mono",monospace;font-size:14.5px;color:var(--amber);text-decoration:none;border:1px solid var(--amber-dim);border-radius:10px;padding:15px 20px;min-height:50px;word-break:break-all}
 .doilink:hover{background:var(--amber);color:#241503}
 
-/* project tags — used in breakdown case studies */
-.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
-.tag{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:rgba(16,11,7,.45)}
-.tag.hot{color:var(--amber);border-color:var(--amber-dim)}
-
-/* projects — breakdown structure only: root -> 5 strands -> 23 projects,
-   and every project node opens into its case study */
-.breakdown{position:relative}
-.bd-root{max-width:600px;margin:0 auto;text-align:center;border:1px solid rgba(224,157,59,.45);border-radius:18px;padding:26px 28px 24px;background:linear-gradient(160deg,rgba(50,37,20,.92),rgba(28,21,14,.97) 58%);box-shadow:0 28px 60px rgba(0,0,0,.42)}
-.bd-root .bd-code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--amber);text-transform:uppercase;letter-spacing:.14em}
-.bd-root h3{margin-top:10px;font-size:clamp(26px,3.4vw,36px);font-weight:700;line-height:1.12;letter-spacing:-.01em}
-.bd-root .bd-root-meta{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
-.bd-root .bd-root-meta b{color:var(--amber);font-size:17px}
-.bd-stem{width:1px;height:36px;margin:0 auto;background:linear-gradient(180deg,var(--amber-dim),var(--line))}
-.bd-branches{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding-top:28px}
-.bd-branches::before{content:"";position:absolute;top:0;left:calc(10% - 7px);right:calc(10% - 7px);height:1px;background:var(--line)}
-.bd-strand{position:relative;min-width:0}
-.bd-strand::before{content:"";position:absolute;top:-28px;left:50%;width:1px;height:28px;background:var(--line)}
-.bd-strand-head{border:1px solid #4a3b26;border-radius:16px;padding:18px;background:rgba(28,21,14,.96)}
-.bd-strand-head .bd-code{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--teal);letter-spacing:.12em}
-.bd-strand-head h3{margin-top:8px;font-size:19px;font-weight:700;line-height:1.25;min-height:48px}
-.bd-strand-head .bd-meta{margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.8;color:var(--muted)}
-.bd-strand-head .bd-meta b{color:var(--ink);font-weight:500}
-.bd-share{margin-top:12px;height:5px;border-radius:99px;background:rgba(190,168,128,.22);overflow:hidden}
-.bd-share i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#e09d3b)}
-.bd-list{position:relative;margin-top:20px;display:flex;flex-direction:column;gap:12px}
-.bd-list::before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:1px;background:var(--line)}
-.bd-node{position:relative;margin-left:16px;scroll-margin-top:88px;border:1px solid var(--line);border-radius:14px;background:rgba(28,21,14,.94);transition:border-color .25s ease}
-.bd-node::before{content:"";position:absolute;left:-16px;top:27px;width:16px;height:1px;background:var(--line)}
-.bd-node::after{content:"";position:absolute;left:-19px;top:24px;width:7px;height:7px;border-radius:50%;background:var(--bg);border:2px solid var(--faint)}
-.bd-node:hover{border-color:#4a3b26}
-.bd-node.pinned{border-color:rgba(224,157,59,.4);background:linear-gradient(160deg,rgba(50,37,20,.9),rgba(28,21,14,.97) 55%)}
-.bd-node.pinned::after{background:var(--amber);border-color:var(--amber)}
-.bd-node summary{list-style:none;cursor:pointer;padding:15px 16px 14px;border-radius:14px}
-.bd-node summary::-webkit-details-marker{display:none}
-.bd-node summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.bd-node .bd-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:11.5px}
-.bd-node .bd-code{color:var(--teal);letter-spacing:.1em}
-.pin{display:inline-flex;align-items:center;gap:5px;color:var(--amber)}
-.bd-node h4{margin-top:9px;font-size:16.5px;font-weight:700;line-height:1.32}
-.bd-node .bd-repo{display:block;margin-top:7px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--faint);word-break:break-all}
-.bd-node.spot{overflow:visible}
-.bd-node.spot::after{border-radius:inherit}
-.bd-node .bd-foot{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
-.bd-node .bd-foot b{color:var(--amber);font-size:16px}
-.bd-node .bd-toggle{color:var(--amber);white-space:nowrap}
-.bd-node .bd-toggle::after{content:" +"}
-.bd-node[open ] .bd-toggle::after{content:" \2212"}
-.bd-case{padding:2px 16px 18px;border-top:1px solid var(--line);margin:0 0 0}
-.bd-case .case-lede{margin-top:14px;font-size:14.5px;line-height:1.68;color:var(--muted)}
-.case-rows{margin-top:16px;border-top:1px solid var(--line)}
-.case-rows div{display:grid;grid-template-columns:1fr;gap:5px;padding:12px 0;border-bottom:1px solid var(--line)}
-.case-rows dt{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--amber);text-transform:uppercase;letter-spacing:.11em}
-.case-rows dd{font-size:14px;line-height:1.65;color:var(--muted)}
-.case-rows dd b{color:var(--ink)}
-.bd-case .tags{margin-top:16px}
-.case-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--amber);text-decoration:none;border:1px solid var(--amber-dim);border-radius:10px;padding:11px 16px;min-height:44px;transition:background .2s ease,color .2s ease}
-.case-link:hover{background:var(--amber);color:#241503}
+/* Selected Work — Marcelo: one flat list, no cards, one accent (amber).
+   Zee rules: the projects themselves are the rows (no chart/tree);
+   filters + counter grouped in one toolbar; rows group number/name/strand;
+   layout rearranges, never shrinks — filters 5 across, 2 columns on tablet,
+   stacked on phone; rows stack the same way. */
+.sw-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
+.sw-count{font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.sw-count b{color:var(--amber);font-size:16px}
+.sw-filters{display:flex;flex-wrap:wrap;gap:10px}
+.sw-filter{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:11px 17px;min-height:46px;cursor:pointer;white-space:nowrap;transition:border-color .2s ease,color .2s ease,background .2s ease}
+.sw-filter span{color:var(--faint);margin-left:6px}
+.sw-filter:hover{border-color:#4a3b26;color:var(--ink)}
+.sw-filter:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.sw-filter[aria-pressed="true"]{background:var(--amber);border-color:transparent;color:#241503;font-weight:700}
+.sw-filter[aria-pressed="true"] span{color:#5a3c10}
+.sw-list{margin-top:30px;border-top:1px solid var(--line)}
+.sw-row{border-bottom:1px solid var(--line)}
+.sw-row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:8px 22px;padding:24px 6px}
+.sw-row summary::-webkit-details-marker{display:none}
+.sw-row summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.sw-num{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);letter-spacing:.1em}
+.sw-main{display:flex;flex-direction:column;gap:5px;min-width:0}
+.sw-name{font-size:clamp(20px,2.6vw,26px);font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.sw-strand{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.sw-toggle{font-family:"IBM Plex Mono",monospace;font-size:22px;line-height:1;color:var(--muted);width:32px;text-align:center}
+.sw-toggle::after{content:"+"}
+.sw-row[open] .sw-toggle::after{content:"\2212"}
+.sw-row[open] .sw-num{color:var(--amber)}
+.sw-row[open] .sw-toggle{color:var(--amber)}
+.sw-detail{padding:2px 6px 26px 92px}
+.sw-desc{font-size:15.5px;line-height:1.7;color:var(--muted);max-width:720px}
+.sw-proof{margin-top:14px;font-size:15px;line-height:1.65;color:var(--ink)}
+.sw-proof span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-right:10px}
+.sw-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--amber);text-decoration:none;border:1px solid var(--amber-dim);border-radius:10px;padding:11px 16px;min-height:44px;transition:background .2s ease,color .2s ease}
+.sw-link:hover{background:var(--amber);color:#241503}
+.sw-link:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 @media (max-width:1080px){
-  .bd-branches{grid-template-columns:repeat(2,1fr);gap:26px 20px;padding-top:0}
-  .bd-branches::before,.bd-strand::before{display:none}
-  .bd-stem{height:26px}
-  .bd-strand-head h3{min-height:0}
+  .sw-filters{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+  .sw-filter:last-child{grid-column:1/-1}
+  .sw-row summary{grid-template-columns:48px 1fr auto;padding:22px 4px}
+  .sw-detail{padding:2px 4px 24px 56px}
 }
 @media (max-width:620px){
-  .bd-branches{grid-template-columns:1fr}
-  .bd-root{padding:22px 20px}
+  .sw-toolbar{flex-direction:column;align-items:stretch}
+  .sw-filters{grid-template-columns:1fr}
+  .sw-filter{width:100%;text-align:left}
+  .sw-row summary{grid-template-columns:40px 1fr auto;gap:6px 14px;padding:20px 2px}
+  .sw-detail{padding:2px 2px 22px 0}
 }
 
 /* modal */
@@ -517,7 +498,6 @@ section.scene::before,.finale::before{content:"";position:absolute;inset:0;z-ind
 @media (prefers-reduced-motion:reduce){
   .pub.spot::before{animation:none}
   .dock a:hover{transform:none}
-  .bd-node{transition:none}
   .dia .link::after{animation:none;opacity:0}
   .dia .tier,.dia .zone{transform:none}
 }
@@ -713,17 +693,170 @@ section.scene::before,.finale::before{content:"";position:absolute;inset:0;z-ind
     <div class="blend-scrim" aria-hidden="true"></div>
     <div class="wrap">
       <div class="scenehead rv"><span class="secnum" aria-hidden="true">04</span><div>
-        <h2>23 projects,<br><em>every one tested</em></h2>
-        <p class="lede">Open source on GitHub under <b style="color:var(--ink)">@jeffreykhaung</b>, broken down by strand — root, five branches, 23 projects. Open any project node for its case study: the challenge, what I built, and the proof it works.</p></div>
+        <h2>Selected<br><em>Work</em></h2>
+        <p class="lede">A slice of the 23 projects on GitHub. Tap a row for the detail and the proof.</p></div>
       </div>
-      <div class="breakdown" id="breakdown">
-        <div class="bd-root rv">
-          <p class="bd-code">0.0 · Root</p>
-          <h3>23 open-source projects</h3>
-          <p class="bd-root-meta"><span><b><span data-count="815">815</span></b> automated tests</span><span><b>6</b> pinned on GitHub</span><span><b>5</b> strands</span></p>
+      <div class="sw-toolbar rv">
+        <p class="sw-count" id="swCount" aria-live="polite">Showing <b id="swShown">10</b> of 10 featured projects · 23 total on GitHub</p>
+        <div class="sw-filters" role="group" aria-label="Filter projects by strand">
+          <button type="button" class="sw-filter" data-filter="all" aria-pressed="true">All strands <span>10</span></button>
+          <button type="button" class="sw-filter" data-filter="ai-research" aria-pressed="false">AI &amp; research <span>4</span></button>
+          <button type="button" class="sw-filter" data-filter="security" aria-pressed="false">Security <span>2</span></button>
+          <button type="button" class="sw-filter" data-filter="fire-safety" aria-pressed="false">Fire &amp; safety <span>2</span></button>
+          <button type="button" class="sw-filter" data-filter="data-tools" aria-pressed="false">Data &amp; tools <span>2</span></button>
         </div>
-        <div class="bd-stem" aria-hidden="true"></div>
-        <div class="bd-branches" id="bdBranches"></div>
+      </div>
+      <div class="sw-list" id="swList">
+        <details class="sw-row" data-strand="security">
+          <summary>
+            <span class="sw-num" aria-hidden="true">01</span>
+            <span class="sw-main">
+              <span class="sw-name">MyanSec</span>
+              <span class="sw-strand">Security</span>
+            </span>
+            <span class="sw-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="sw-detail">
+            <p class="sw-desc">Burmese-language AI security scanner, 13 rules + web checks, Gemini free tier / DeepSeek optional.</p>
+            <p class="sw-proof"><span>Proof</span>75 automated tests.</p>
+            <a class="sw-link" href="https://github.com/jeffreykhaung/myansec" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </details>
+        <details class="sw-row" data-strand="ai-research">
+          <summary>
+            <span class="sw-num" aria-hidden="true">02</span>
+            <span class="sw-main">
+              <span class="sw-name">Polynomial Factorization Tutor</span>
+              <span class="sw-strand">AI &amp; research</span>
+            </span>
+            <span class="sw-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="sw-detail">
+            <p class="sw-desc">SymPy symbolic checking, misconception library, Socratic hints, behind IV 2026 paper.</p>
+            <p class="sw-proof"><span>Proof</span>92.7% diagnostic precision, 28.5% learning gain, N=20.</p>
+            <a class="sw-link" href="https://github.com/jeffreykhaung/polynomial-factorization-tutor" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </details>
+        <details class="sw-row" data-strand="ai-research">
+          <summary>
+            <span class="sw-num" aria-hidden="true">03</span>
+            <span class="sw-main">
+              <span class="sw-name">FactorTutor Game</span>
+              <span class="sw-strand">AI &amp; research</span>
+            </span>
+            <span class="sw-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="sw-detail">
+            <p class="sw-desc">Thesis tutor as game, liberate all 77 Thailand provinces, real map/adjacency, English/Myanmar/Thai, 6 misconception types, hearts/achievements.</p>
+            <p class="sw-proof"><span>Proof</span>74 pytest tests, 44/44 headless harness.</p>
+            <a class="sw-link" href="https://github.com/jeffreykhaung/factortutor-game" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </details>
+        <details class="sw-row" data-strand="ai-research">
+          <summary>
+            <span class="sw-num" aria-hidden="true">04</span>
+            <span class="sw-main">
+              <span class="sw-name">LLM Eval Kit</span>
+              <span class="sw-strand">AI &amp; research</span>
+            </span>
+            <span class="sw-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="sw-detail">
+            <p class="sw-desc">Structured prompts, scoring rubrics, regression checks for judging right answer for right reason.</p>
+            <p class="sw-proof"><span>Proof</span>Pinned on GitHub alongside tutor and MyanSec.</p>
+            <a class="sw-link" href="https://github.com/jeffreykhaung/llm-eval-kit" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </details>
+        <details class="sw-row" data-strand="ai-research">
+          <summary>
+            <span class="sw-num" aria-hidden="true">05</span>
+            <span class="sw-main">
+              <span class="sw-name">RAG Chatbot</span>
+              <span class="sw-strand">AI &amp; research</span>
+            </span>
+            <span class="sw-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="sw-detail">
+            <p class="sw-desc">Document ingestion, embedding search, grounded answers with sources.</p>
+            <p class="sw-proof"><span>Proof</span>One of six pinned repos.</p>
+            <a class="sw-link" href="https://github.com/jeffreykhaung/rag-chatbot" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </details>
+        <details class="sw-row" data-strand="fire-safety">
+          <summary>
+            <span class="sw-num" aria-hidden="true">06</span>
+            <span class="sw-main">
+              <span class="sw-name">Fire Suppression Planner</span>
+              <span class="sw-strand">Fire &amp; safety</span>
+            </span>
+            <span class="sw-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="sw-detail">
+            <p class="sw-desc">CO2/clean-agent suppression sizing/planning from 5 years FPL field work.</p>
+            <p class="sw-proof"><span>Proof</span>Grounded in real installations.</p>
+            <a class="sw-link" href="https://github.com/jeffreykhaung/fire-suppression-planner" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </details>
+        <details class="sw-row" data-strand="fire-safety">
+          <summary>
+            <span class="sw-num" aria-hidden="true">07</span>
+            <span class="sw-main">
+              <span class="sw-name">AI Fire &amp; Smoke Detector</span>
+              <span class="sw-strand">Fire &amp; safety</span>
+            </span>
+            <span class="sw-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="sw-detail">
+            <p class="sw-desc">Computer-vision fire/smoke detection complementing, never replacing, certified detectors.</p>
+            <p class="sw-proof"><span>Proof</span>False-alarm discipline.</p>
+            <a class="sw-link" href="https://github.com/jeffreykhaung/ai-fire-smoke-detector" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </details>
+        <details class="sw-row" data-strand="security">
+          <summary>
+            <span class="sw-num" aria-hidden="true">08</span>
+            <span class="sw-main">
+              <span class="sw-name">Campus Server Farm DMZ</span>
+              <span class="sw-strand">Security</span>
+            </span>
+            <span class="sw-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="sw-detail">
+            <p class="sw-desc">LJMU final-year project, 3 WAN routers, FortiGate HA pair, MikroTik core, segmented DMZ rack.</p>
+            <p class="sw-proof"><span>Proof</span>B.Sc. (Hons) Computer Networks, Upper Second-Class Honours.</p>
+            <a class="sw-link" href="https://github.com/jeffreykhaung/campus-server-farm-dmz" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </details>
+        <details class="sw-row" data-strand="data-tools">
+          <summary>
+            <span class="sw-num" aria-hidden="true">09</span>
+            <span class="sw-main">
+              <span class="sw-name">ETL Data Pipeline</span>
+              <span class="sw-strand">Data &amp; tools</span>
+            </span>
+            <span class="sw-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="sw-detail">
+            <p class="sw-desc">Ingestion, cleaning, validation, scheduled loads with tests at each stage.</p>
+            <p class="sw-proof"><span>Proof</span>Part of 815-test portfolio total.</p>
+            <a class="sw-link" href="https://github.com/jeffreykhaung/etl-data-pipeline" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </details>
+        <details class="sw-row" data-strand="data-tools">
+          <summary>
+            <span class="sw-num" aria-hidden="true">10</span>
+            <span class="sw-main">
+              <span class="sw-name">Movie Subtitle Studio</span>
+              <span class="sw-strand">Data &amp; tools</span>
+            </span>
+            <span class="sw-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="sw-detail">
+            <p class="sw-desc">FastAPI + faster-whisper, phone upload, English subtitles .srt/.vtt, optional burned-in export.</p>
+            <p class="sw-proof"><span>Proof</span>Runs on Surface Laptop over Wi-Fi/Tailscale.</p>
+            <a class="sw-link" href="https://github.com/jeffreykhaung/movie-subtitle-studio" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -817,203 +950,33 @@ section.scene::before,.finale::before{content:"";position:absolute;inset:0;z-ind
 "use strict";
 document.documentElement.classList.add("js");
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var CAT = {ai:"AI & tutoring", security:"Security & networks", data:"Data", fire:"Fire & safety", tools:"Tools"};
-var PROJECTS = [
- {n:"factortutor-game", c:"ai", pin:1, t:74, h:"Factor Tutor — liberate Thailand with algebra",
-  lede:"An alien-invasion game where students free all 77 provinces of Thailand by factorising polynomials, Bangkok last.",
-  ch:"Tutoring software marks answers wrong and moves on. Students need a reason to practise — and feedback that names why they went wrong.",
-  ap:"Phaser 3 game on the real province map (geoBoundaries), powered by a FastAPI + SymPy backend that diagnoses 6 misconception types and gives 3-step Socratic hints. Auto-generated problems scale from monic quadratics to cubic boss stages across 233 districts, in English, Burmese and Thai.",
-  pr:"74 tests passing, plus a 44/44 headless harness run. Built on the published thesis tutor below.",
-  tags:["Phaser 3","FastAPI","SymPy","EN · MM · TH"]},
- {n:"polynomial-factorization-tutor", c:"ai", pin:1, t:27, h:"The tutor that names the misconception",
-  lede:"The research core behind my IV 2026 paper: SymPy reads each factorisation step and diagnoses the thinking behind the error.",
-  ch:"A wrong factorisation can come from a sign slip, a wrong factor pair, or a missing common factor — each needs a different hint.",
-  ap:"Symbolic step analysis with SymPy behind a FastAPI service: classify the misconception, then adapt Socratic hints to it instead of revealing the answer.",
-  pr:"Piloted with 20 students: 28.5% learning gain vs 9.0% control, 92.7% diagnostic precision, SUS 81.5/100.",
-  tags:["Python","SymPy","FastAPI","IV 2026"]},
- {n:"llm-eval-kit", c:"ai", pin:1, t:27, h:"LLM answers checked symbolically, not by vibes",
-  lede:"An evaluation kit that verifies model answers against SymPy ground truth across a 26-task dataset.",
-  ch:"Judging a model with another model is circular. Maths answers can be checked exactly — if the ground truth is symbolic.",
-  ap:"Tasks carry machine-checkable answers; SymPy verifies equivalence, so (x+2)(x+3) and x²+5x+6 score as the same answer.",
-  pr:"26-task dataset, deterministic scoring, 27 tests.",
-  tags:["Python","SymPy","LLM evaluation"]},
- {n:"myansec", c:"security", pin:1, t:75, h:"Security scanning, explained in Burmese",
-  lede:"An AI security scanner whose findings and fixes are written in Burmese, for developers the English-first tools leave behind.",
-  ch:"Security tooling assumes fluent technical English. Myanmar developers get findings they cannot act on.",
-  ap:"13 source rules plus web checks, with every finding paired to a Burmese explanation and a concrete fix.",
-  pr:"The most-tested project in the portfolio: 75 tests.",
-  tags:["Python","Security","Burmese i18n"]},
- {n:"rag-chatbot", c:"ai", pin:1, t:22, h:"Ask my thesis — no API key, no hallucination",
-  lede:"Extractive TF-IDF question answering over my thesis and IV 2026 paper. It quotes sources instead of generating answers.",
-  ch:"A generative chatbot over research documents invents citations. For academic work, retrieval must stay honest.",
-  ap:"Classical TF-IDF retrieval returns the actual passages that answer the question — no generative LLM, no API key, fully offline.",
-  pr:"Every answer traceable to a source passage; 22 tests.",
-  tags:["Python","TF-IDF","Retrieval"]},
- {n:"etl-data-pipeline", c:"data", pin:1, t:20, h:"Messy CSVs in, trustworthy data out",
-  lede:"A pipeline that cleans messy CSVs into SQLite and reports — bad rows quarantined with reasons, never silently dropped.",
-  ch:"Real-world CSVs arrive dirty, and silent row-dropping hides exactly the data problems you need to see.",
-  ap:"Validate, transform and load with a quarantine table: every rejected row keeps its reason for audit.",
-  pr:"Clean SQLite output plus run reports; 20 tests.",
-  tags:["Python","SQLite","ETL"]},
- {n:"agent-skills", c:"ai", t:39, h:"Six reusable skills for AI agents",
-  lede:"Packaged agent skills — misconception diagnosis, SymPy ground-truth eval, log triage, suppression sizing and more.",
-  ch:"Hard-won workflows live in chat history and die there. Skills make them reusable by any agent.",
-  ap:"Each skill is a self-contained, tested playbook distilled from the projects on this page. Apache 2.0.",
-  pr:"6 skills, 39 tests, openly licensed.",
-  tags:["Agent skills","Apache 2.0"]},
- {n:"threat-intel-hub", c:"security", t:63, h:"CVE triage without the guesswork",
-  lede:"A FastAPI dashboard that triages CVEs deterministically from NVD, KEV and EPSS feeds, mapped to ATT&CK.",
-  ch:"CVE volume overwhelms small teams; severity scores alone do not say what is actually being exploited.",
-  ap:"Combine NVD severity, CISA KEV known-exploited status and EPSS probability into a deterministic priority, mapped to a curated ATT&CK subset.",
-  pr:"Deterministic, explainable ranking; 63 tests.",
-  tags:["FastAPI","NVD · KEV · EPSS","ATT&CK"]},
- {n:"network-audit-tool", c:"security", t:24, h:"A data-centre audit from the command line",
-  lede:"Python stdlib CLI: subnet scan, port classification and a data-centre audit checklist.",
-  ch:"Field audits need a tool that runs anywhere — no installs, no dependencies, on whatever laptop is on site.",
-  ap:"Pure standard-library Python: scan the subnet, classify open ports, walk the audit checklist.",
-  pr:"Zero dependencies; 24 tests.",
-  tags:["Python stdlib","CLI","Auditing"]},
- {n:"network-log-analyzer", c:"security", t:18, h:"Brute force and port scans, flagged plainly",
-  lede:"Syslog and auth-log analysis that flags brute-force attempts and port scans with plain thresholds.",
-  ch:"Attack patterns hide in log noise, and opaque ML detectors cannot explain why they fired.",
-  ap:"Transparent threshold rules over parsed syslog/auth logs — every alert shows the evidence behind it.",
-  pr:"Explainable alerts; 18 tests.",
-  tags:["Python","Log analysis","Forensics"]},
- {n:"campus-server-farm-dmz", c:"security", t:13, h:"My B.Sc. DMZ design, expressed as code",
-  lede:"The final-year server-farm design for a campus network — VLANs, zones and firewall rules you can run.",
-  ch:"A network design in a PDF cannot be tested. As code, every allow/deny rule can be verified.",
-  ap:"Internet, WAN edge, Fortinet HA pair and MikroTik core modelled with DMZ (VLAN 991) isolated from campus LAN, guest and management VLANs.",
-  pr:"Rule set verified by 13 tests; the design is viewable from the About section above.",
-  tags:["Network design","DMZ","Fortinet"]},
- {n:"ai-fire-smoke-detector", c:"fire", t:16, h:"Classical vision for fire and smoke",
-  lede:"An OpenCV prototype for fire and smoke detection, evaluated honestly on synthetic data only.",
-  ch:"Camera-based detection promises early warning, but prototypes often overclaim on cherry-picked footage.",
-  ap:"Classical computer vision with OpenCV, scoped as a prototype and evaluated on synthetic data — limits stated up front.",
-  pr:"Honest evaluation scope; 16 tests.",
-  tags:["OpenCV","Computer vision"]},
- {n:"fire-suppression-planner", c:"fire", t:28, h:"Suppression sizing to NFPA 2001",
-  lede:"Total-flooding sizing for CO2, FK-5-1-12 and HFC-227ea systems per NFPA 2001 / ISO 14520.",
-  ch:"Clean-agent quantity calculations are safety-critical and error-prone by hand — the fieldwork I did for data centres.",
-  ap:"Encode the standard's sizing method for three agents so the arithmetic is repeatable and checkable.",
-  pr:"Standards-based calculations; 28 tests.",
-  tags:["NFPA 2001","ISO 14520","CO2 systems"]},
- {n:"fire-alarm-log-analyzer", c:"fire", t:18, h:"False-alarm patterns, surfaced",
-  lede:"A fire alarm panel-log parser that surfaces false-alarm patterns across zones and devices.",
-  ch:"Repeated false alarms train people to ignore the panel — the pattern is in the logs, if anyone reads them.",
-  ap:"Parse panel logs and aggregate by zone and device to find the detectors crying wolf.",
-  pr:"Zone/device pattern reports; 18 tests.",
-  tags:["Python","Fire alarm","Log analysis"]},
- {n:"databricks-lakebase-starter", c:"data", t:22, h:"Lakebase Postgres, ready to build on",
-  lede:"A Lakebase Postgres starter with a Streamlit app and a PySpark example.",
-  ch:"New platform features cost hours of boilerplate before the first real query runs.",
-  ap:"Working starter wiring Lakebase Postgres to Streamlit and PySpark so experimentation starts immediately.",
-  pr:"Runnable end to end; 22 tests.",
-  tags:["Databricks","Postgres","Streamlit"]},
- {n:"web-scraper-kit", c:"data", t:49, h:"Scraping that respects the rules",
-  lede:"Production-style scraper: retries with backoff, rate limiting, robots.txt respect, pydantic validation.",
-  ch:"Quick scrapers break on the first 429 — and hammer sites that never agreed to it.",
-  ap:"Backoff retries, rate limits, robots.txt checks and pydantic-validated records out to CSV and SQLite.",
-  pr:"Polite by design; 49 tests.",
-  tags:["Python","Pydantic","SQLite"]},
- {n:"etl-pipelines-airflow-prefect", c:"data", t:45, h:"One pipeline, two orchestrators",
-  lede:"A scrape-clean-validate-store pipeline orchestrated two ways: an Airflow DAG and a Prefect flow.",
-  ch:"Choosing an orchestrator from documentation alone is guesswork; the same pipeline in both shows the real trade-offs.",
-  ap:"Identical stages implemented as an Airflow DAG and a Prefect flow for a like-for-like comparison.",
-  pr:"Side-by-side implementations; 45 tests.",
-  tags:["Airflow","Prefect","ETL"]},
- {n:"js-scraper-playwright", c:"data", t:40, h:"Scraping JavaScript-rendered pages",
-  lede:"Playwright scraper with wait-for-selector, scroll-to-load and screenshot on failure.",
-  ch:"Modern pages render client-side; a plain HTTP fetch returns an empty shell.",
-  ap:"Real browser automation that waits for content, scrolls to load more, and screenshots failures for debugging.",
-  pr:"Failure evidence built in; 40 tests.",
-  tags:["Playwright","TypeScript"]},
- {n:"data-quality-checker", c:"data", t:36, h:"Pipeline outputs, validated row by row",
-  lede:"Stdlib-only validation for pipeline outputs: 8 rule kinds with row-level reports for CSV and SQLite.",
-  ch:"Pipelines fail silently into downstream dashboards unless output quality is checked as a step, not a hope.",
-  ap:"Eight declarative rule kinds checked with row-level reporting, standard library only.",
-  pr:"CSV + SQLite coverage; 36 tests.",
-  tags:["Python stdlib","Data quality"]},
- {n:"pipeline-monitor-dashboard", c:"data", t:41, h:"Know when a pipeline is really down",
-  lede:"FastAPI dashboard over pipeline run manifests, with a two-consecutive-failure alert banner.",
-  ch:"One failed run is noise; two in a row is an outage. Most dashboards cannot tell the difference.",
-  ap:"Read run manifests, show history, and escalate only on consecutive failures.",
-  pr:"Signal-over-noise alerting; 41 tests.",
-  tags:["FastAPI","Monitoring"]},
- {n:"duckdb-analytics-warehouse", c:"data", t:47, h:"A mini warehouse in DuckDB",
-  lede:"DuckDB analytical warehouse with five queries, CSV/JSON export and idempotent reloads. Prices in THB.",
-  ch:"Analytics setups often need a server before the first question can be asked.",
-  ap:"Embedded DuckDB warehouse: load, query five analytical views, export — reloads are idempotent, so reruns are safe.",
-  pr:"Safe reruns by design; 47 tests.",
-  tags:["DuckDB","SQL","Analytics"]},
- {n:"job-application-tracker", c:"tools", t:21, h:"A job hunt, tracked like a pipeline",
-  lede:"SQLite + CLI tracker for job applications, statuses and follow-ups.",
-  ch:"A hundred applications across a dozen boards cannot live in memory or a spreadsheet tab.",
-  ap:"Small CLI over SQLite: record applications, move statuses, surface follow-ups due.",
-  pr:"Built from real use in my own search; 21 tests.",
-  tags:["Python","SQLite","CLI"]},
- {n:"price-job-alert-bot", c:"tools", t:50, h:"Price and stock alerts, scheduled",
-  lede:"Scheduled price and stock checker with alerts by console, JSON, email or Telegram.",
-  ch:"Watching prices manually does not scale, and alert channels differ per person.",
-  ap:"Scheduled checks with pluggable alert outputs — console, JSON, email or Telegram.",
-  pr:"Four alert channels; 50 tests.",
-  tags:["Python","Automation","Telegram"]}
-];
-var pinSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3a1 1 0 0 1 .7.3l4 4a1 1 0 0 1-.4 1.6l-2.6.7-3.2 3.2.1 4.2a1 1 0 0 1-1.7.7L12 16.9l-4.9 4.9a1 1 0 0 1-1.4-1.4l4.9-4.9-.8-.9a1 1 0 0 1 .7-1.7l4.2.1 3.2-3.2.7-2.6A1 1 0 0 1 16 3Z"/></svg>';
-var arrowSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-var branchesEl = document.getElementById("bdBranches");
-var totalTests = PROJECTS.reduce(function(a,p){ return a + p.t; }, 0);
-Object.keys(CAT).forEach(function(cat, ci){
-  var list = PROJECTS.filter(function(p){ return p.c === cat; });
-  var tests = list.reduce(function(a,p){ return a + p.t; }, 0);
-  var strand = document.createElement("section");
-  strand.className = "bd-strand rv";
-  strand.setAttribute("aria-label", CAT[cat] + " projects");
-  strand.innerHTML =
-    '<div class="bd-strand-head spot">' +
-      '<p class="bd-code">' + (ci+1) + '.0 · Strand</p>' +
-      '<h3>' + CAT[cat] + '</h3>' +
-      '<p class="bd-meta"><b>' + list.length + '</b> projects · <b>' + tests + '</b> tests<br>' +
-      Math.round(tests/totalTests*100) + '% of the test suite</p>' +
-      '<div class="bd-share" aria-hidden="true"><i style="width:' + Math.round(tests/totalTests*100) + '%"></i></div>' +
-    '</div><div class="bd-list"></div>';
-  var listEl = strand.querySelector(".bd-list");
-  list.forEach(function(p, pi){
-    var node = document.createElement("details");
-    node.className = "bd-node spot" + (p.pin ? " pinned" : "");
-    node.id = "case-" + p.n;
-    node.innerHTML =
-      '<summary>' +
-        '<span class="bd-top"><span class="bd-code">' + (ci+1) + '.' + (pi+1) + '</span>' +
-        (p.pin ? '<span class="pin">' + pinSvg + 'Pinned</span>' : '') + '</span>' +
-        '<h4>' + p.h + '</h4>' +
-        '<span class="bd-repo">github.com/jeffreykhaung/' + p.n + '</span>' +
-        '<span class="bd-foot"><span><b><span data-count="' + p.t + '">' + p.t + '</span></b> tests</span>' +
-        '<span class="bd-toggle">Case study</span></span>' +
-      '</summary>' +
-      '<div class="bd-case">' +
-        '<p class="case-lede">' + p.lede + '</p>' +
-        '<dl class="case-rows">' +
-          '<div><dt>Challenge</dt><dd>' + p.ch + '</dd></div>' +
-          '<div><dt>Built</dt><dd>' + p.ap + '</dd></div>' +
-          '<div><dt>Proof</dt><dd>' + p.pr + '</dd></div>' +
-        '</dl>' +
-        '<div class="tags">' + p.tags.map(function(t){ return '<span class="tag">' + t + '</span>'; }).join("") + '</div>' +
-        '<a class="case-link" href="https://github.com/jeffreykhaung/' + p.n + '" target="_blank" rel="noopener">View on GitHub ' + arrowSvg + '</a>' +
-      '</div>';
-    listEl.appendChild(node);
+var swList = document.getElementById("swList");
+var swShown = document.getElementById("swShown");
+var swRows = Array.prototype.slice.call(swList.querySelectorAll(".sw-row"));
+var swFilters = Array.prototype.slice.call(document.querySelectorAll(".sw-filter"));
+/* Selected Work — Marcelo: strand filters + single-open accordion.
+   Filters update the counter immediately; opening one row closes the others. */
+function swApplyFilter(btn){
+  var f = btn.getAttribute("data-filter");
+  var visible = 0;
+  swFilters.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+  swRows.forEach(function(r){
+    var show = f === "all" || r.getAttribute("data-strand") === f;
+    r.style.display = show ? "" : "none";
+    if (show) visible++;
+    if (!show) r.open = false;
   });
-  branchesEl.appendChild(strand);
-});
-/* a link to a case study opens its breakdown node */
-function openCaseNode(id){
-  var el = id && document.getElementById(id);
-  if (el && el.tagName === "DETAILS") el.open = true;
+  swShown.textContent = visible;
 }
-document.querySelectorAll('a[href^="#case-"]').forEach(function(a){
-  a.addEventListener("click", function(){ openCaseNode(a.getAttribute("href").slice(1)); });
+swFilters.forEach(function(btn){
+  btn.addEventListener("click", function(){ swApplyFilter(btn); });
 });
-window.addEventListener("hashchange", function(){ openCaseNode(location.hash.slice(1)); });
-openCaseNode(location.hash.slice(1));
+swRows.forEach(function(row){
+  row.addEventListener("toggle", function(){
+    if (!row.open) return;
+    swRows.forEach(function(other){ if (other !== row) other.open = false; });
+  });
+});
 var designModal = document.getElementById("designModal");
 var designOpen = document.getElementById("designOpen");
 var designClose = document.getElementById("designClose");
